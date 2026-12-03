@@ -8,3 +8,4 @@ numpy
 scikit-learn>=1.3.0
 seaborn
 pytz
+google-genai>=0.3.0
