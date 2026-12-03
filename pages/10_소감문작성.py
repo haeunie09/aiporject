@@ -121,7 +121,6 @@ with left_col:
         
         selected_words = []
         for category, words in WORD_CATEGORIES.items():
-            # Streamlit 최신 기능인 pills 사용 (클릭하기 편한 알약 UI)
             chosen = st.pills(
                 label=category,
                 options=words,
@@ -187,8 +186,9 @@ if generate_btn:
 6. 출력 형식:
    - 제목이나 부연 설명, 글자 수 안내 문구 없이 **오직 소감문 본문만** 출력할 것.
 """
+                    # 최신 모델명으로 수정 반영
                     response = client.models.generate_content(
-                        model="gemini-2.5-flash",
+                        model="gemini-3.5-flash-lite",
                         contents=prompt,
                         config=types.GenerateContentConfig(
                             temperature=0.7,
@@ -206,7 +206,6 @@ with right_col:
         if st.session_state.generated_text:
             st.caption("내용을 직접 수정할 수 있으며, 수정에 따라 아래 글자 수가 실시간으로 반영됩니다.")
             
-            # 사용자가 직접 수정 가능한 에디터
             edited_text = st.text_area(
                 label="소감문 편집창",
                 value=st.session_state.generated_text,
@@ -215,7 +214,6 @@ with right_col:
             )
             st.session_state.generated_text = edited_text
 
-            # 실시간 글자 수 계산
             len_with_space = len(edited_text)
             len_without_space = len(edited_text.replace(" ", "").replace("\n", ""))
 
@@ -244,7 +242,6 @@ with right_col:
 
             st.write("")
             
-            # 편의 기능: 다운로드 & 복사용 코드블록
             btn_col1, btn_col2 = st.columns(2)
             with btn_col1:
                 file_title = f"{edu_name.strip()}_소감문.txt" if edu_name.strip() else "소감문.txt"
